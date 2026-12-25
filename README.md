@@ -1,20 +1,35 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# PromptPix | Multimodal Prompt Engineering Studio
 
-# Run and deploy your AI Studio app
+PromptPix is a React application for turning reference images into descriptive image-generation prompts, refining text prompts and optionally generating images. It uses Google's generative AI SDK rather than a custom-trained vision model.
 
-This contains everything you need to run your app locally.
+## Features
 
-View your app in AI Studio: https://ai.studio/apps/drive/1LqqD1E9cVfiox0bCMhxW3DEPglEVUias
+- Single-image and batch image-to-prompt workflows with selectable visual styles.
+- Text-to-image generation, prompt refinement (concise or descriptive), and model-generated prompt feedback.
+- Structured JSON rating and feedback via a Gemini response schema.
+- Browser-local single and batch history, previews and export utilities.
 
-## Run Locally
+## Stack and control flow
 
-**Prerequisites:**  Node.js
+React + TypeScript + Vite → `services/geminiService.ts` → Gemini 2.5 Flash for image analysis/refinement, Gemini 2.5 Pro for prompt feedback, and Imagen 4 for image generation. `App.tsx` coordinates the workflows; `components/` holds upload, editing, display and batch controls; `utils/` handles files and exports.
 
+## Run locally
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```sh
+git clone https://github.com/RaghuSasidhar/PromptPix.git
+cd PromptPix
+npm install
+```
+
+Create `.env.local` with your own development API key:
+
+```env
+GEMINI_API_KEY=your_development_key
+```
+
+```sh
+npm run dev
+# Optional: npm run build
+```
+
+**Status:** application code with external model integrations, subject to access, model availability and quotas. Prompt ratings are model opinions, not an independently measured evaluation score. The Vite setup embeds the development key in browser code; a server-side API proxy and stronger error handling are needed before public deployment. Do not commit credentials or upload sensitive images.
